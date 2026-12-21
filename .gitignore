@@ -1,0 +1,9 @@
+node_modules/
+.env
+.claude/
+.playwright-mcp/
+graphify-out/
+momentos-site/
+temp_unzip/
+assets/refs/
+*.zip
