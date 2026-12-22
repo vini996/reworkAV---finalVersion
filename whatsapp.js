@@ -18,6 +18,11 @@ var WHATSAPP_NUMERO = '18097070434';
     else if (form.reportValidity) form.reportValidity();
   }
 
+  // Enlaces con data-whatsapp: usan el número de arriba
+  document.querySelectorAll('[data-whatsapp]').forEach(function (a) {
+    a.href = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(a.getAttribute('data-whatsapp'));
+  });
+
   var reservas = document.getElementById('form-reservas');
   if (reservas) reservas.addEventListener('submit', function (e) {
     e.preventDefault();

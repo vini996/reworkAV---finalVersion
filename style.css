@@ -1096,7 +1096,8 @@ p{margin-bottom:1rem;}
   font-size:0.98rem;
   line-height:1.6;
 }
-.meio-item a.magnetic-btn{padding:10px 20px;font-size:0.85rem;}
+.meio-item>span{display:block;overflow-wrap:anywhere;}
+.meio-item a.magnetic-btn{padding:10px 20px;font-size:0.85rem;margin-top:16px !important;display:inline-flex !important;}
 .contato-form-wrap{
   background:var(--color-branco);
   border:1px solid rgba(169,173,140,0.2);
