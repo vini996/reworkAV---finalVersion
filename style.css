@@ -1,3 +1,8 @@
+/* Fuentes alojadas en el propio sitio (sin Google Fonts) */
+@font-face{font-family:'Lato';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/lato-latin-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Lato';font-style:normal;font-weight:700;font-display:swap;src:url('assets/fonts/lato-latin-700-normal.woff2') format('woff2');}
+@font-face{font-family:'Arbutus Slab';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/arbutus-slab-latin-400-normal.woff2') format('woff2');}
+
 /* ==========================================================================
    Aventura Rincón Ecolodge — style.css
    Identidade: organic luxury, botânica, editorial.
@@ -1629,7 +1634,7 @@ p{margin-bottom:1rem;}
 /* ==========================================================================
    Nuestro equipo — fotos sin nombres
    ========================================================================== */
-.equipo-card{position:relative;overflow:hidden;background:#000;aspect-ratio:1;cursor:default;}
+.equipo-card{position:relative;overflow:hidden;background:#E8DFC9;aspect-ratio:1;cursor:default;}
 .equipo-card img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
 .equipo-card img{transform:scale(1.12);}
 .equipo-card:nth-child(3) img{transform:scale(2.3);transform-origin:55% 8%;}
@@ -1674,3 +1679,17 @@ p{margin-bottom:1rem;}
 .momento-visor::backdrop{background:rgba(0,0,0,.88);}
 .momento-visor img,.momento-visor video{max-width:92vw;max-height:88vh;border-radius:10px;cursor:default;}
 .momento-visor .cerrar{position:absolute;top:16px;right:16px;background:#f7f5ee;border:0;border-radius:50%;width:40px;height:40px;font-size:1rem;cursor:pointer;}
+
+/* Nosotros: equipo a la derecha ocupando las dos filas, sin hueco bajo la foto */
+@media (min-width:861px){
+  #nosotros .sobre-grid{align-items:start;}
+  #nosotros .sobre-fotos{grid-column:1;grid-row:1;}
+  #nosotros .equipo-section{grid-column:2;grid-row:1 / span 2;}
+  #nosotros .sobre-grid>div:last-child{grid-column:1;grid-row:2;}
+}
+.aviso-privacidad{font-size:.85rem;margin-top:14px;text-align:center;opacity:.9;color:inherit;}
+.aviso-privacidad a{color:inherit;text-decoration:underline;}
+.politica{max-width:760px;margin:0 auto;text-align:left;}
+.politica h3{margin:32px 0 10px;}
+.politica p,.politica li{line-height:1.7;margin-bottom:10px;}
+.politica ul{padding-left:22px;}
