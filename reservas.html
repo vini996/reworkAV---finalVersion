@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Reservas • Aventura Rincón Ecolodge — Hospedaje en la naturaleza de Samaná</title>
 <meta name="description" content="Consulta la disponibilidad y reserva tu cabaña en Aventura Rincón Ecolodge, refugio off-grid en la Península de Samaná, República Dominicana.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aventura Rincón Ecolodge">
+<meta property="og:title" content="Reservas • Aventura Rincón Ecolodge — Hospedaje en la naturaleza de Samaná">
+<meta property="og:description" content="Consulta la disponibilidad y reserva tu cabaña en Aventura Rincón Ecolodge, refugio off-grid en la Península de Samaná, República Dominicana.">
+<meta property="og:image" content="https://SEU-DOMINIO.com/assets/galeria/gal-1.jpg">
+<meta property="og:url" content="https://SEU-DOMINIO.com/reservas.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://SEU-DOMINIO.com/reservas.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arbutus+Slab:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
@@ -55,7 +63,7 @@
 <section class="section section-verde" id="reservas">
   <div class="tag reveal reveal-delay-1">Solicitar contacto</div>
   <h2 class="section-title reveal reveal-delay-2">Tu estadía en la isla</h2>
-  <p class="section-subtitle reveal reveal-delay-3">Completa este formulario para demostrar interés en el alojamiento. Nuestro equipo se pondrá en contacto por correo o WhatsApp para acordar tu estadía. No es una confirmación de reserva.</p>
+  <p class="section-subtitle reveal reveal-delay-3">Completa este formulario para demostrar interés en el alojamiento. Al enviarlo se abrirá WhatsApp con tu mensaje listo para que nuestro equipo acuerde tu estadía contigo. No es una confirmación de reserva.</p>
 
   <div class="reservas reveal reveal-delay-2">
     <form id="form-reservas" novalidate style="max-width:520px;margin:0 auto;">
@@ -99,7 +107,7 @@
         <label style="display:block;font-size:0.9rem;font-weight:700;color:var(--color-branco);margin-bottom:8px;">Mensaje adicional</label>
         <textarea name="mensagem" rows="4" placeholder="Cualquier información adicional…" style="width:100%;padding:13px 16px;border-radius:12px;border:none;font-family:inherit;font-size:1rem;"></textarea>
       </div>
-      <button type="submit" class="magnetic-btn" style="width:100%;justify-content:center;">Enviar solicitud <span>→</span></button>
+      <button type="submit" class="magnetic-btn" style="width:100%;justify-content:center;">Continuar en WhatsApp <span>→</span></button>
     </form>
   </div>
 </section>
@@ -136,82 +144,7 @@
   <div class="linha-rodape">Todos los derechos reservados. Reconstruido con foco en sostenibilidad y experiencia natural.</div>
 </footer>
 
-<script src="script.js?v=6"></script>
-<script>
-(function () {
-  'use strict';
-
-  const form = document.getElementById('form-reservas');
-  const status = document.getElementById('status-reservas');
-  const btn = form.querySelector('button[type="submit"]');
-  let enviando = false;
-
-  function mostrarStatus(msg, tipo) {
-    status.style.display = 'block';
-    status.textContent = msg;
-    status.className = '';
-    status.classList.add(tipo === 'sucesso' ? 'status-sucesso' : tipo === 'erro' ? 'status-erro' : 'status-aviso');
-    status.style.background = tipo === 'sucesso'
-      ? 'rgba(40,61,46,0.95)'
-      : tipo === 'erro'
-        ? 'rgba(169,173,140,0.15)'
-        : 'rgba(40,61,46,0.95)';
-    status.style.color = tipo === 'erro' ? 'var(--color-texto-suave)' : 'var(--color-branco)';
-    status.style.border = tipo === 'erro' ? '1px solid var(--color-areia)' : 'none';
-  }
-
-  function esconderStatus() { status.style.display = 'none'; }
-
-  form.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    if (enviando) return;
-    esconderStatus();
-
-    const formData = new FormData(form);
-    const dados = {
-      nome: formData.get('nome'),
-      email: formData.get('email'),
-      telefone: formData.get('telefone'),
-      cabana: formData.get('cabana') || '',
-      checkin: formData.get('checkin') || '',
-      hospedes: formData.get('hospedes') || '',
-      mensagem: formData.get('mensagem') || ''
-    };
-
-    if (!dados.nome || !dados.email || !dados.telefone) {
-      mostrarStatus('Completa nombre, correo y teléfono (obligatorios).', 'erro');
-      return;
-    }
-
-    enviando = true;
-    btn.disabled = true;
-    btn.textContent = 'Enviando…';
-    mostrarStatus('Enviando solicitud de contacto…', 'aviso');
-
-    try {
-      const resp = await fetch('/api/reservas', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(dados)
-      });
-      const resultado = await resp.json();
-
-      if (resp.ok && resultado.ok) {
-        form.reset();
-        mostrarStatus('Solicitud recibida con éxito. Nuestro equipo se pondrá en contacto contigo en breve por correo o WhatsApp.', 'sucesso');
-      } else {
-        mostrarStatus(resultado.erro || 'No se pudo enviar la solicitud. Inténtalo de nuevo.', 'erro');
-      }
-    } catch (err) {
-      mostrarStatus('No se pudo enviar la solicitud. Inténtalo de nuevo.', 'erro');
-    } finally {
-      enviando = false;
-      btn.disabled = false;
-      btn.textContent = 'Enviar solicitud →';
-    }
-  });
-
-})();
-</script>
+<script src="script.js?v=6" defer></script>
+<script src="whatsapp.js" defer></script>
 </body>
 </html>

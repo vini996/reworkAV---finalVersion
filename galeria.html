@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Galería • Aventura Rincón Ecolodge — Hospedaje en la naturaleza de Samaná</title>
 <meta name="description" content="Momentos, paisajes y detalles de Aventura Rincón Ecolodge. Carrusel animado, tarjetas con inclinación y visualización ampliada al hacer clic.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aventura Rincón Ecolodge">
+<meta property="og:title" content="Galería • Aventura Rincón Ecolodge — Hospedaje en la naturaleza de Samaná">
+<meta property="og:description" content="Momentos, paisajes y detalles de Aventura Rincón Ecolodge. Carrusel animado, tarjetas con inclinación y visualización ampliada al hacer clic.">
+<meta property="og:image" content="https://SEU-DOMINIO.com/assets/galeria/gal-1.jpg">
+<meta property="og:url" content="https://SEU-DOMINIO.com/galeria.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://SEU-DOMINIO.com/galeria.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arbutus+Slab:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
@@ -62,15 +70,15 @@
       <button class="btn-carrossel btn-carrossel-prev" aria-label="Slide anterior">‹</button>
       <div class="carrossel-track">
         <div class="slide ativo">
-          <img src="assets/galeria/gal-1.jpg" alt="Destaque 1">
+          <img loading="lazy" decoding="async" src="assets/galeria/gal-1.jpg" alt="Destaque 1">
           <div class="slide-legenda"><h3>Barrancolí</h3><p>Refugio tranquilo con vista al verde de Samaná.</p></div>
         </div>
         <div class="slide">
-          <img src="assets/galeria/gal-2.jpg" alt="Destaque 2">
+          <img loading="lazy" decoding="async" src="assets/galeria/gal-2.jpg" alt="Destaque 2">
           <div class="slide-legenda"><h3>Colibri</h3><p>Leveza e cor, inspirada en las aves de la región.</p></div>
         </div>
         <div class="slide">
-          <img src="assets/galeria/gal-3.jpg" alt="Destaque 3">
+          <img loading="lazy" decoding="async" src="assets/galeria/gal-3.jpg" alt="Destaque 3">
           <div class="slide-legenda"><h3>Lechuza</h3><p>Noches estrelladas y suaves brisas de la isla.</p></div>
         </div>
       </div>
@@ -89,22 +97,22 @@
     <div class="tag" style="margin-bottom:14px;">Destacados</div>
     <div class="destaque-section">
       <div class="tilt-card recorte-organico">
-        <img src="assets/galeria/gal-4.jpg" alt="Destacado A">
+        <img loading="lazy" decoding="async" src="assets/galeria/gal-4.jpg" alt="Destacado A">
         <div class="tilt-card-brilho"></div>
         <div class="tilt-card-info"><h4>Barrancolí</h4><p>Refugio con vista al verde.</p></div>
       </div>
       <div class="tilt-card recorte-organico-b">
-        <img src="assets/galeria/gal-5.jpg" alt="Destacado B">
+        <img loading="lazy" decoding="async" src="assets/galeria/gal-5.jpg" alt="Destacado B">
         <div class="tilt-card-brilho"></div>
         <div class="tilt-card-info"><h4>Colibri</h4><p>Leveza e cor de los pájaros.</p></div>
       </div>
       <div class="tilt-card recorte-organico">
-        <img src="assets/galeria/gal-6.jpg" alt="Destacado C">
+        <img loading="lazy" decoding="async" src="assets/galeria/gal-6.jpg" alt="Destacado C">
         <div class="tilt-card-brilho"></div>
         <div class="tilt-card-info"><h4>Lechuza</h4><p>Noches estrelladas de la isla.</p></div>
       </div>
       <div class="tilt-card forma-arco">
-        <img src="assets/galeria/gal-7.jpg" alt="Destacado D">
+        <img loading="lazy" decoding="async" src="assets/galeria/gal-7.jpg" alt="Destacado D">
         <div class="tilt-card-brilho"></div>
         <div class="tilt-card-info"><h4>Palmera</h4><p>Sombra de palmera a la orilla del mar.</p></div>
       </div>
@@ -115,7 +123,7 @@
 <section class="section" id="momentos">
   <div class="momentos-grid" id="momentos-grid"></div>
 </section>
-<dialog class="momento-visor" id="visor"><form method="dialog"><button aria-label="Cerrar">✕</button></form><img id="visor-img" alt=""></dialog>
+<dialog class="momento-visor" id="visor"><button class="cerrar" aria-label="Cerrar">✕</button></dialog>
 
 <!-- Pie de página -->
 <footer class="rodape">
@@ -159,17 +167,46 @@
   var lista = window.MOMENTOS || [];
   var formatos = [4/5, 9/16, 1, 4/5, 3/4, 9/16];
   var formas = ['recorte-organico', 'recorte-organico-b', 'forma-arco'];
+  var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var actual = 0;
+
+  // Reproduce los videos solo mientras están en pantalla
+  var vigia = 'IntersectionObserver' in window ? new IntersectionObserver(function (items) {
+    items.forEach(function (it) {
+      if (reducir) return;
+      if (it.isIntersecting) { var p = it.target.play(); if (p && p.catch) p.catch(function () {}); }
+      else it.target.pause();
+    });
+  }, { threshold: 0.25 }) : null;
+
+  function cerrarVisor() { visor.close(); }
+  visor.addEventListener('click', function (e) {
+    if (e.target.tagName !== 'IMG' && e.target.tagName !== 'VIDEO') cerrarVisor();
+  });
+  visor.querySelector('.cerrar').addEventListener('click', cerrarVisor);
+  visor.addEventListener('close', function () {
+    var m = visor.querySelector('img, video');
+    if (m) { if (m.pause) m.pause(); m.remove(); }
+  });
+
+  function abrir(src, esVideo) {
+    var viejo = visor.querySelector('img, video');
+    if (viejo) viejo.remove();
+    var m = document.createElement(esVideo ? 'video' : 'img');
+    m.src = src;
+    if (esVideo) { m.controls = true; m.autoplay = true; m.playsInline = true; m.loop = true; }
+    else m.alt = 'Momento en el ecolodge';
+    visor.appendChild(m);
+    visor.showModal();
+  }
+
   function pintar() {
     var n = Math.min(window.innerWidth < 600 ? 2 : window.innerWidth < 900 ? 3 : 4, lista.length);
-    if (n === actual) return;
+    if (!n || n === actual) return;
     actual = n;
     grid.textContent = '';
     var columnas = [], altos = [];
-    for (var c = 0; c < n; c++) {
-      columnas.push(grid.appendChild(document.createElement('div')));
-      altos.push(0);
-    }
+    for (var c = 0; c < n; c++) { columnas.push(grid.appendChild(document.createElement('div'))); altos.push(0); }
     lista.forEach(function (nombre, i) {
       var src = 'assets/momentos/' + nombre;
       var esVideo = /\.(mp4|webm|mov)$/i.test(nombre);
@@ -177,16 +214,19 @@
       var card = document.createElement('div');
       card.className = 'tilt-card ' + formas[i % formas.length];
       card.style.aspectRatio = formato;
+      card.tabIndex = 0;
       var el = card.appendChild(document.createElement(esVideo ? 'video' : 'img'));
       el.src = src;
       if (esVideo) {
-        el.controls = true; el.preload = 'metadata'; el.playsInline = true;
+        el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'metadata';
+        el.setAttribute('muted', ''); el.setAttribute('aria-label', 'Video del ecolodge');
+        if (vigia) vigia.observe(el);
       } else {
-        el.alt = 'Momento en el ecolodge'; el.loading = 'lazy'; card.tabIndex = 0;
-        var abrir = function () { document.getElementById('visor-img').src = src; visor.showModal(); };
-        card.addEventListener('click', abrir);
-        card.addEventListener('keydown', function (e) { if (e.key === 'Enter') abrir(); });
+        el.alt = 'Momento en el ecolodge'; el.loading = 'lazy'; el.decoding = 'async';
       }
+      var ir = function () { abrir(src, esVideo); };
+      card.addEventListener('click', ir);
+      card.addEventListener('keydown', function (e) { if (e.key === 'Enter') ir(); });
       var menor = altos.indexOf(Math.min.apply(null, altos));
       columnas[menor].appendChild(card);
       altos[menor] += 1 / formato;
